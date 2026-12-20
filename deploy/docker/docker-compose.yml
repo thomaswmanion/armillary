@@ -1,0 +1,28 @@
+services:
+  armillary-server:
+    image: oven/bun:1.4
+    working_dir: /app
+    command: ["sh", "-c", "bun install --frozen-lockfile && bun run --filter @armillary/web build && bun run --filter @armillary/server start"]
+    ports:
+      - "4040:4040"
+    environment:
+      ARMILLARY_HOST: "0.0.0.0"
+      ARMILLARY_PORT: "4040"
+      ARMILLARY_AUTH_ENABLED: "false"
+      ARMILLARY_OTLP_ENABLED: "true"
+      ARMILLARY_DEFAULT_ENV: "prod"
+    volumes:
+      - ../..:/app
+
+  armillary-collector:
+    image: otel/opentelemetry-collector-contrib:0.120.0
+    command: ["--config=/etc/otelcol/config.yaml"]
+    environment:
+      ARMILLARY_INGEST_ENDPOINT: "http://armillary-server:4040"
+    ports:
+      - "4317:4317"
+      - "4318:4318"
+    volumes:
+      - ../../apps/collector/otel-collector-config.yaml:/etc/otelcol/config.yaml:ro
+    depends_on:
+      - armillary-server

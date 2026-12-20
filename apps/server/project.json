@@ -1,0 +1,22 @@
+{
+  "name": "server",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/server/src",
+  "projectType": "application",
+  "tags": ["scope:server", "type:app"],
+  "targets": {
+    "dev": {
+      "command": "bun run --cwd apps/server dev"
+    },
+    "build": {
+      "command": "bun run --cwd apps/server build",
+      "outputs": ["{projectRoot}/dist"]
+    },
+    "test": {
+      "command": "bun test apps/server/src"
+    },
+    "typecheck": {
+      "command": "bunx tsc -p apps/server/tsconfig.json --noEmit"
+    }
+  }
+}

@@ -1,0 +1,26 @@
+# Example Kubernetes sidecar container snippet for collecting OTel spans
+# from a single workload and forwarding them to Armillary.
+containers:
+  - name: armillary-collector
+    image: otel/opentelemetry-collector-contrib:0.120.0
+    args: ["--config=/etc/otelcol/config.yaml"]
+    env:
+      - name: ARMILLARY_INGEST_ENDPOINT
+        value: "http://armillary-server.armillary.svc.cluster.local:4040"
+    ports:
+      - containerPort: 4317
+        name: otlp-grpc
+      - containerPort: 4318
+        name: otlp-http
+    resources:
+      requests:
+        cpu: 50m
+        memory: 64Mi
+      limits:
+        cpu: 250m
+        memory: 256Mi
+    volumeMounts:
+      - name: armillary-collector-config
+        mountPath: /etc/otelcol/config.yaml
+        subPath: otel-collector-config.yaml
+        readOnly: true

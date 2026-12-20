@@ -1,0 +1,18 @@
+{
+  "name": "@armillary/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --hot index.html",
+    "build": "bun build index.html --outdir=dist",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@armillary/schema": "workspace:*",
+    "@armillary/sdk": "workspace:*",
+    "@armillary/ui": "workspace:*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}

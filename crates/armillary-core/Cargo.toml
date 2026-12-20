@@ -1,0 +1,9 @@
+[package]
+name = "armillary-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "High-speed Rust core engine for Armillary telemetry aggregation, graph diffing, and drift detection."
+
+[lib]
+crate-type = ["rlib", "cdylib"]

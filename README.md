@@ -177,6 +177,39 @@ flowchart LR
 
 ---
 
+## Stack & Monorepo Layout
+
+Armillary is an **Nx monorepo** powered by **Bun** (frontend + API/orchestration) and **Rust** (high-speed telemetry aggregation, graph diffing, and drift engine), paired with drop-in **OpenTelemetry Collector** configs.
+
+```text
+armillary/
+├── apps/
+│   ├── web/               # React + TS (Bun-built) 2D / 3D Globe UI
+│   ├── server/            # Bun API server (config, optional Auth/RBAC, OTLP ingest)
+│   └── collector/         # Drop-in OTel Collector configs (sidecar / DaemonSet / Compose)
+├── packages/
+│   ├── schema/            # Canonical data model (nodes, edges, env, Rhumblines, drift)
+│   ├── sdk/               # Typed API client & future embeddable Backstage widgets
+│   └── ui/                # Shared UI tokens and helpers
+├── crates/
+│   └── armillary-core/    # Rust core (rolling traffic buckets, future N-API/WASM bridge)
+└── deploy/
+    ├── docker/            # Local docker-compose (server + collector)
+    └── helm/              # Future K8s Helm chart
+```
+
+### Quick Start
+
+```bash
+bun install
+bun run build
+bun run test
+bun run rust:test
+bun run dev
+```
+
+---
+
 ## Status
 
-Early design and architecture phase. Contributions, ideas, and design discussions are welcome as the core schema and MVP take shape.
+Early design and MVP scaffold phase. Contributions, ideas, and design discussions are welcome as the core schema and live 2D canvas take shape.

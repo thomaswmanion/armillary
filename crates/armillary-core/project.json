@@ -1,0 +1,18 @@
+{
+  "name": "armillary-core",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "crates/armillary-core/src",
+  "projectType": "library",
+  "tags": ["scope:core", "lang:rust"],
+  "targets": {
+    "build": {
+      "command": "cargo build -p armillary-core"
+    },
+    "test": {
+      "command": "cargo test -p armillary-core"
+    },
+    "typecheck": {
+      "command": "cargo check -p armillary-core"
+    }
+  }
+}

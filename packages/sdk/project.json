@@ -1,0 +1,12 @@
+{
+  "name": "sdk",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/sdk/src",
+  "projectType": "library",
+  "tags": ["scope:shared", "type:sdk"],
+  "targets": {
+    "typecheck": {
+      "command": "bunx tsc -p packages/sdk/tsconfig.json --noEmit"
+    }
+  }
+}

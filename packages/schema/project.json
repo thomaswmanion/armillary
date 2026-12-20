@@ -1,0 +1,15 @@
+{
+  "name": "schema",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "packages/schema/src",
+  "projectType": "library",
+  "tags": ["scope:shared", "type:schema"],
+  "targets": {
+    "typecheck": {
+      "command": "bunx tsc -p packages/schema/tsconfig.json --noEmit"
+    },
+    "test": {
+      "command": "bun test packages/schema/src"
+    }
+  }
+}

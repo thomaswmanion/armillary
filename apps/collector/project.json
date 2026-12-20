@@ -1,0 +1,7 @@
+{
+  "name": "collector",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/collector",
+  "projectType": "application",
+  "tags": ["scope:collector", "type:deploy"]
+}
