@@ -186,7 +186,8 @@ armillary/
 ├── apps/
 │   ├── web/               # React + TS (Bun-built) 2D / 3D Globe UI
 │   ├── server/            # Bun API server (config, optional Auth/RBAC, OTLP ingest)
-│   └── collector/         # Drop-in OTel Collector configs (sidecar / DaemonSet / Compose)
+│   ├── collector/         # Drop-in OTel Collector configs (sidecar / DaemonSet / Compose)
+│   └── marketing/         # Next.js marketing site, interactive demo & docs (Vercel)
 ├── packages/
 │   ├── schema/            # Canonical data model (nodes, edges, env, Rhumblines, drift)
 │   ├── sdk/               # Typed API client & future embeddable Backstage widgets

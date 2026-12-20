@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="armillary-brass" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f2d28b" />
+      <stop offset="55%" stop-color="#d4a853" />
+      <stop offset="100%" stop-color="#9e7428" />
+    </linearGradient>
+    <linearGradient id="armillary-cyan" x1="12" y1="52" x2="52" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#4cc9f0" />
+    </linearGradient>
+    <radialGradient id="armillary-core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7ce0ff" />
+      <stop offset="60%" stop-color="#4cc9f0" />
+      <stop offset="100%" stop-color="#0b3b5a" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Subtle dark instrument backing -->
+  <circle cx="32" cy="32" r="30" fill="#0b111e" stroke="#23324d" stroke-width="1.2" />
+
+  <!-- Outer meridian ring (brass) -->
+  <circle cx="32" cy="32" r="22" stroke="url(#armillary-brass)" stroke-width="2.4" />
+
+  <!-- Polar axis ticks -->
+  <line x1="32" y1="6" x2="32" y2="11" stroke="#d4a853" stroke-width="1.8" stroke-linecap="round" />
+  <line x1="32" y1="53" x2="32" y2="58" stroke="#d4a853" stroke-width="1.8" stroke-linecap="round" />
+  <line x1="6" y1="32" x2="10.5" y2="32" stroke="#d4a853" stroke-width="1.4" stroke-linecap="round" opacity="0.7" />
+  <line x1="53.5" y1="32" x2="58" y2="32" stroke="#d4a853" stroke-width="1.4" stroke-linecap="round" opacity="0.7" />
+
+  <!-- Tilted ecliptic ring (cyan telemetry) -->
+  <ellipse
+    cx="32"
+    cy="32"
+    rx="22"
+    ry="9.5"
+    transform="rotate(-28 32 32)"
+    stroke="url(#armillary-cyan)"
+    stroke-width="2"
+    opacity="0.92"
+  />
+
+  <!-- Counter-tilted equatorial ring (brass) -->
+  <ellipse
+    cx="32"
+    cy="32"
+    rx="20.5"
+    ry="8.5"
+    transform="rotate(34 32 32)"
+    stroke="url(#armillary-brass)"
+    stroke-width="1.7"
+    opacity="0.88"
+  />
+
+  <!-- Live telemetry pulse nodes along rings -->
+  <circle cx="14.5" cy="22.5" r="2.1" fill="#4cc9f0" />
+  <circle cx="49" cy="42.5" r="1.9" fill="#f2d28b" />
+
+  <!-- Glowing central core -->
+  <circle cx="32" cy="32" r="8" fill="url(#armillary-core)" opacity="0.45" />
+  <circle cx="32" cy="32" r="3.8" fill="#4cc9f0" stroke="#e6f7ff" stroke-width="1" />
+</svg>

@@ -1,0 +1,19 @@
+{
+  "name": "marketing",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/marketing/src",
+  "projectType": "application",
+  "tags": ["scope:marketing", "type:app"],
+  "targets": {
+    "dev": {
+      "command": "bun run --cwd apps/marketing dev"
+    },
+    "build": {
+      "command": "bun run --cwd apps/marketing build",
+      "outputs": ["{projectRoot}/.next"]
+    },
+    "typecheck": {
+      "command": "bunx tsc -p apps/marketing/tsconfig.json --noEmit"
+    }
+  }
+}
