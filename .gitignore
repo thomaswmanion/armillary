@@ -11,6 +11,7 @@ out/
 target/
 *.node
 *.wasm
+*.tsbuildinfo
 
 # Nx / Bun caches
 .nx/

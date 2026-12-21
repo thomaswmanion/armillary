@@ -12,6 +12,7 @@ export function Navbar() {
         <nav className="nav-links" aria-label="Primary">
           <Link href="/#features">Features</Link>
           <Link href="/demo">Live Demo</Link>
+          <Link href="/demoapp">Demo App</Link>
           <Link href="/docs">Docs</Link>
           <a
             href="https://github.com/thomaswmanion/armillary"

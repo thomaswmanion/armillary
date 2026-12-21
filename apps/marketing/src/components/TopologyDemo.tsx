@@ -1,8 +1,10 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import type { DriftFinding, TopologyEdge, TopologyNode } from "@armillary/schema";
 import { ARMILLARY_COLORS, provenanceColor, severityColor } from "@armillary/ui";
+import { subscribeDemoSpans, type DemoSpanEvent } from "@/lib/demoTelemetry";
 
 type EnvKey = "prod" | "staging" | "dev";
 
@@ -237,6 +239,30 @@ export function TopologyDemo() {
   const [showDrift, setShowDrift] = useState(true);
   const [highlightRhumbline, setHighlightRhumbline] = useState(false);
   const [selectedId, setSelectedId] = useState<string>("checkout-svc");
+  const [liveCount, setLiveCount] = useState(0);
+  const [recentSpans, setRecentSpans] = useState<DemoSpanEvent[]>([]);
+  const [hotEdges, setHotEdges] = useState<Record<string, { extraRps: number; lastMs: number; errors: number; pulseAt: number }>>({});
+
+  useEffect(() => {
+    return subscribeDemoSpans((incoming) => {
+      const now = Date.now();
+      setLiveCount((c) => c + incoming.length);
+      setRecentSpans((prev) => [...incoming].reverse().concat(prev).slice(0, 5));
+      setHotEdges((prev) => {
+        const next = { ...prev };
+        for (const span of incoming) {
+          const existing = next[span.edgeId] ?? { extraRps: 0, lastMs: span.durationMs, errors: 0, pulseAt: now };
+          next[span.edgeId] = {
+            extraRps: existing.extraRps + 1,
+            lastMs: span.durationMs,
+            errors: existing.errors + (span.isError ? 1 : 0),
+            pulseAt: now,
+          };
+        }
+        return next;
+      });
+    });
+  }, []);
 
   const nodes = useMemo(() => {
     if (env === "staging") return PROD_NODES.slice(0, 4).map((n) => ({ ...n, env }));
@@ -252,12 +278,20 @@ export function TopologyDemo() {
         : env === "dev"
           ? PROD_EDGES.slice(0, 2)
           : PROD_EDGES;
-    return base.map((e) => ({
-      ...e,
-      env,
-      traffic: { ...e.traffic, rps: Math.max(1, Math.round(e.traffic.rps * scale)) },
-    }));
-  }, [env]);
+    return base.map((e) => {
+      const hot = env === "prod" ? hotEdges[e.id] : undefined;
+      return {
+        ...e,
+        env,
+        traffic: {
+          ...e.traffic,
+          rps: Math.max(1, Math.round(e.traffic.rps * scale)) + (hot?.extraRps ?? 0),
+          latencyP95Ms: hot ? hot.lastMs : e.traffic.latencyP95Ms,
+          errorCount: e.traffic.errorCount + (hot?.errors ?? 0),
+        },
+      };
+    });
+  }, [env, hotEdges]);
 
   const nodeMap = useMemo(() => new Map(nodes.map((n) => [n.id, n])), [nodes]);
   const selectedNode = nodeMap.get(selectedId) ?? nodes[0];
@@ -308,6 +342,14 @@ export function TopologyDemo() {
             />
             Rhumbline: Checkout
           </label>
+          <Link
+            href="/demoapp"
+            target="_blank"
+            className="btn btn-sm"
+            style={{ borderColor: "rgba(76,201,240,0.5)", color: "#7ce0ff" }}
+          >
+            Open Demo App ↗
+          </Link>
         </div>
       </div>
 
@@ -335,12 +377,16 @@ export function TopologyDemo() {
               const isDrift = showDrift && driftEdgeIds.has(edge.id);
               const inRhumbline = highlightRhumbline && CHECKOUT_RHUMBLINE.has(edge.id);
               const dimmed = highlightRhumbline && !inRhumbline;
+              const hot = env === "prod" ? hotEdges[edge.id] : undefined;
+              const hasLiveError = Boolean(hot && hot.errors > 0);
 
-              const stroke = isDrift
-                ? ARMILLARY_COLORS.amber
-                : inRhumbline
-                  ? ARMILLARY_COLORS.brass
-                  : ARMILLARY_COLORS.cyan;
+              const stroke = hasLiveError
+                ? ARMILLARY_COLORS.rose
+                : isDrift
+                  ? ARMILLARY_COLORS.amber
+                  : inRhumbline
+                    ? ARMILLARY_COLORS.brass
+                    : ARMILLARY_COLORS.cyan;
 
               const midX = (s.x + t.x) / 2;
               const midY = (s.y + t.y) / 2;
@@ -435,6 +481,32 @@ export function TopologyDemo() {
         </div>
 
         <aside className="demo-sidebar">
+          <div>
+            <h3>Live Spans Received ({liveCount})</h3>
+            <div className="inspector-card">
+              {recentSpans.length === 0 ? (
+                <p>
+                  Open{" "}
+                  <Link href="/demoapp" target="_blank" style={{ color: "#4cc9f0", textDecoration: "underline" }}>
+                    /demoapp
+                  </Link>{" "}
+                  in another tab and click actions to watch live traffic fly in here.
+                </p>
+              ) : (
+                recentSpans.map((span) => (
+                  <div key={span.spanId} className="kv">
+                    <span style={{ color: span.isError ? "#fb7185" : "#cfe0f5" }}>
+                      {span.source}→{span.target}
+                    </span>
+                    <span style={{ color: span.isError ? "#fb7185" : "#4cc9f0" }}>
+                      {span.durationMs}ms
+                    </span>
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
+
           <div>
             <h3>Selected Node</h3>
             <div className="inspector-card">
